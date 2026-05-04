@@ -1,0 +1,19 @@
+services:
+  api:
+    build: .
+    container_name: diabetes-api
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount models directory for easy model swapping
+      - ./models:/app/models
+    environment:
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - CORS_ORIGINS=*
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

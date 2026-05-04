@@ -1,0 +1,22 @@
+# FastAPI & Server
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+python-multipart==0.0.20
+pydantic==2.11.2
+
+# ML & Data
+pandas==2.2.3
+numpy==2.2.5
+scikit-learn==1.6.1
+xgboost==3.0.0
+joblib==1.4.2
+
+# Visualization
+matplotlib==3.10.1
+seaborn==0.13.2
+
+# Model Explanation
+shap==0.46.0
+
+# Utilities
+python-dotenv==1.1.0
