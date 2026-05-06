@@ -96,7 +96,7 @@ docker-compose up --build
 docker-compose up -d --build
 
 # Xem logs
-docker-compose logs -f
+docker-compose logs -f`
 
 # Dừng
 docker-compose down

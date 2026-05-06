@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Diabetes Risk Predictor</title>
+    <title>Dự đoán nguy cơ Tiểu đường</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
     <div class="background-elements">
@@ -19,9 +19,35 @@
 
     <main class="container">
         <header class="header">
-            <h1>Diabetes Risk Predictor 🧬</h1>
-            <p>Advanced predictive analytics for early detection using Machine Learning.</p>
+            <h1>Dự đoán nguy cơ Tiểu đường 🧬</h1>
+            <p>Hệ thống phân tích dự đoán sớm nguy cơ tiểu đường bằng Học máy.</p>
         </header>
+
+        <section class="glass-panel sample-cases-section">
+            <h3><span class="icon">⚡</span> Quick Test Cases — Demo nhanh</h3>
+            <div class="sample-buttons">
+                <button type="button" class="sample-btn sample-healthy" data-case="healthy">
+                    <span class="sample-emoji">🟢</span>
+                    <span class="sample-label">Người khỏe mạnh</span>
+                    <span class="sample-desc">30 tuổi, BMI 22, Glucose thấp</span>
+                </button>
+                <button type="button" class="sample-btn sample-medium" data-case="medium">
+                    <span class="sample-emoji">🟡</span>
+                    <span class="sample-label">Nguy cơ trung bình</span>
+                    <span class="sample-desc">55 tuổi, BMI 28, Glucose 160</span>
+                </button>
+                <button type="button" class="sample-btn sample-high" data-case="high">
+                    <span class="sample-emoji">🔴</span>
+                    <span class="sample-label">Nguy cơ cao</span>
+                    <span class="sample-desc">65 tuổi, BMI 35, Glucose 280</span>
+                </button>
+                <button type="button" class="sample-btn sample-edge" data-case="edge">
+                    <span class="sample-emoji">🔄</span>
+                    <span class="sample-label">Trường hợp đặc biệt</span>
+                    <span class="sample-desc">25 tuổi, BMI 18, Glucose 300</span>
+                </button>
+            </div>
+        </section>
 
         <div class="app-layout">
             <!-- Form Section -->
@@ -29,46 +55,46 @@
                 <form id="prediction-form">
                     
                     <div class="form-group-section">
-                        <h3><span class="icon">👤</span> Demographics</h3>
+                        <h3><span class="icon">👤</span> Thông tin cá nhân</h3>
                         <div class="input-grid">
                             <div class="input-group">
-                                <label for="age">Age</label>
-                                <input type="number" id="age" name="age" step="0.1" min="0" max="130" required placeholder="e.g. 55">
+                                <label for="age">Tuổi</label>
+                                <input type="number" id="age" name="age" step="0.1" min="0" max="130" required placeholder="VD: 55">
                             </div>
                             <div class="input-group">
                                 <label for="bmi">BMI</label>
-                                <input type="number" id="bmi" name="bmi" step="0.1" min="10" max="150" required placeholder="e.g. 25.5">
+                                <input type="number" id="bmi" name="bmi" step="0.1" min="10" max="150" required placeholder="VD: 25.5">
                             </div>
                             <div class="input-group">
-                                <label for="gender">Gender</label>
+                                <label for="gender">Giới tính</label>
                                 <select id="gender" name="gender" required>
-                                    <option value="" disabled selected>Select...</option>
-                                    <option value="M">Male (M)</option>
-                                    <option value="F">Female (F)</option>
-                                    <option value="Unknown">Unknown</option>
+                                    <option value="" disabled selected>Chọn...</option>
+                                    <option value="M">Nam (M)</option>
+                                    <option value="F">Nữ (F)</option>
+                                    <option value="Unknown">Không rõ</option>
                                 </select>
                             </div>
                             <div class="input-group">
-                                <label for="ethnicity">Ethnicity</label>
+                                <label for="ethnicity">Dân tộc</label>
                                 <select id="ethnicity" name="ethnicity" required>
-                                    <option value="" disabled selected>Select...</option>
-                                    <option value="Caucasian">Caucasian</option>
-                                    <option value="Asian">Asian</option>
+                                    <option value="" disabled selected>Chọn...</option>
+                                    <option value="Caucasian">Da trắng (Caucasian)</option>
+                                    <option value="Asian">Châu Á (Asian)</option>
                                     <option value="Hispanic">Hispanic</option>
-                                    <option value="Native American">Native American</option>
-                                    <option value="Other/Unknown">Other/Unknown</option>
+                                    <option value="Native American">Thổ dân Mỹ</option>
+                                    <option value="Other/Unknown">Khác / Không rõ</option>
                                 </select>
                             </div>
                         </div>
                     </div>
 
                     <div class="form-group-section">
-                        <h3><span class="icon">🏥</span> Clinical Information</h3>
+                        <h3><span class="icon">🏥</span> Thông tin lâm sàng</h3>
                         <div class="input-grid">
                             <div class="input-group">
-                                <label for="icu_type">ICU Type</label>
+                                <label for="icu_type">Loại ICU</label>
                                 <select id="icu_type" name="icu_type">
-                                    <option value="" disabled selected>Select...</option>
+                                    <option value="" disabled selected>Chọn...</option>
                                     <option value="MICU">MICU</option>
                                     <option value="CCU-CTICU">CCU-CTICU</option>
                                     <option value="Med-Surg ICU">Med-Surg ICU</option>
@@ -78,57 +104,57 @@
                                 </select>
                             </div>
                             <div class="input-group">
-                                <label for="icu_stay_type">ICU Stay Type</label>
+                                <label for="icu_stay_type">Loại nhập viện ICU</label>
                                 <select id="icu_stay_type" name="icu_stay_type">
-                                    <option value="" disabled selected>Select...</option>
-                                    <option value="admit">Admit</option>
-                                    <option value="transfer">Transfer</option>
-                                    <option value="readmit">Readmit</option>
+                                    <option value="" disabled selected>Chọn...</option>
+                                    <option value="admit">Nhập viện mới</option>
+                                    <option value="transfer">Chuyển viện</option>
+                                    <option value="readmit">Tái nhập viện</option>
                                 </select>
                             </div>
                             <div class="input-group">
-                                <label for="hospital_admit_source">Hospital Admit Source</label>
-                                <input type="text" id="hospital_admit_source" name="hospital_admit_source" placeholder="e.g. Emergency Room">
+                                <label for="hospital_admit_source">Nguồn nhập viện</label>
+                                <input type="text" id="hospital_admit_source" name="hospital_admit_source" placeholder="VD: Phòng cấp cứu">
                             </div>
                             <div class="input-group">
-                                <label for="icu_admit_source">ICU Admit Source</label>
-                                <input type="text" id="icu_admit_source" name="icu_admit_source" placeholder="e.g. Accident & Emergency">
+                                <label for="icu_admit_source">Nguồn nhập ICU</label>
+                                <input type="text" id="icu_admit_source" name="icu_admit_source" placeholder="VD: Cấp cứu">
                             </div>
                         </div>
                     </div>
 
                     <div class="form-group-section">
-                        <h3><span class="icon">🩸</span> Vitals & Labs</h3>
+                        <h3><span class="icon">🩸</span> Chỉ số sinh tồn & Xét nghiệm</h3>
                         <div class="input-grid">
                             <div class="input-group">
-                                <label for="d1_glucose_max">D1 Max Glucose</label>
-                                <input type="number" id="d1_glucose_max" name="d1_glucose_max" step="0.1" required placeholder="e.g. 150.0">
+                                <label for="d1_glucose_max">Glucose max ngày 1</label>
+                                <input type="number" id="d1_glucose_max" name="d1_glucose_max" step="0.1" required placeholder="VD: 150.0">
                             </div>
                             <div class="input-group">
                                 <label for="glucose_apache">Glucose APACHE</label>
-                                <input type="number" id="glucose_apache" name="glucose_apache" step="0.1" required placeholder="e.g. 140.0">
+                                <input type="number" id="glucose_apache" name="glucose_apache" step="0.1" required placeholder="VD: 140.0">
                             </div>
                             <div class="input-group">
-                                <label for="h1_glucose_max">H1 Max Glucose</label>
-                                <input type="number" id="h1_glucose_max" name="h1_glucose_max" step="0.1" placeholder="e.g. 155.0">
+                                <label for="h1_glucose_max">Glucose max giờ 1</label>
+                                <input type="number" id="h1_glucose_max" name="h1_glucose_max" step="0.1" placeholder="VD: 155.0">
                             </div>
                             <div class="input-group">
-                                <label for="h1_glucose_min">H1 Min Glucose</label>
-                                <input type="number" id="h1_glucose_min" name="h1_glucose_min" step="0.1" placeholder="e.g. 145.0">
+                                <label for="h1_glucose_min">Glucose min giờ 1</label>
+                                <input type="number" id="h1_glucose_min" name="h1_glucose_min" step="0.1" placeholder="VD: 145.0">
                             </div>
                             <div class="input-group">
-                                <label for="d1_heartrate_max">D1 Max Heart Rate</label>
-                                <input type="number" id="d1_heartrate_max" name="d1_heartrate_max" step="0.1" placeholder="e.g. 100">
+                                <label for="d1_heartrate_max">Nhịp tim max ngày 1</label>
+                                <input type="number" id="d1_heartrate_max" name="d1_heartrate_max" step="0.1" placeholder="VD: 100">
                             </div>
                             <div class="input-group">
-                                <label for="d1_sysbp_max">D1 Max Sys BP</label>
-                                <input type="number" id="d1_sysbp_max" name="d1_sysbp_max" step="0.1" placeholder="e.g. 120">
+                                <label for="d1_sysbp_max">Huyết áp tâm thu max ngày 1</label>
+                                <input type="number" id="d1_sysbp_max" name="d1_sysbp_max" step="0.1" placeholder="VD: 120">
                             </div>
                         </div>
                     </div>
 
                     <button type="submit" id="submit-btn" class="primary-btn">
-                        <span>Analyze Patient Data</span>
+                        <span>🔍 Phân tích & Dự đoán</span>
                         <div class="loader hidden"></div>
                     </button>
                 </form>
@@ -140,14 +166,14 @@
                     
                     <div class="empty-state">
                         <div class="empty-icon">📊</div>
-                        <h3>No Data Analyzed</h3>
-                        <p>Fill out the form and run analysis to see prediction results.</p>
+                        <h3>Chưa có dữ liệu</h3>
+                        <p>Nhập thông tin bệnh nhân và nhấn "Phân tích" để xem kết quả dự đoán.</p>
                     </div>
 
                     <div class="result-content hidden">
                         <div class="result-header">
-                            <h2>Analysis Complete</h2>
-                            <span class="badge" id="prediction-badge">Positive</span>
+                            <h2>Kết quả phân tích</h2>
+                            <span class="badge" id="prediction-badge">Dương tính</span>
                         </div>
 
                         <div class="score-card">
@@ -157,20 +183,48 @@
                                 </div>
                             </div>
                             <div class="score-details">
-                                <p class="label">Diabetes Probability</p>
-                                <p class="desc">Based on the provided vitals and demographics.</p>
+                                <p class="label">Xác suất mắc Tiểu đường</p>
+                                <p class="desc">Dựa trên các chỉ số sức khỏe và thông tin cá nhân.</p>
                             </div>
                         </div>
 
                         <div class="risk-card" id="risk-card">
-                            <h3 class="risk-title">Risk Group: <strong id="risk-group">Medium</strong></h3>
+                            <h3 class="risk-title">Nhóm nguy cơ: <strong id="risk-group">Trung bình</strong></h3>
                             <div class="risk-bar-container">
                                 <div class="risk-bar" id="risk-bar"></div>
                             </div>
                         </div>
 
+                        <div class="feedback-section" id="feedback-section">
+                            <div class="feedback-prompt">
+                                <p>Kết quả dự đoán có chính xác không?</p>
+                                <div class="feedback-buttons">
+                                    <button type="button" class="feedback-btn correct" id="btn-correct" title="Dự đoán đúng">
+                                        👍 Chính xác
+                                    </button>
+                                    <button type="button" class="feedback-btn incorrect" id="btn-incorrect" title="Dự đoán sai">
+                                        👎 Không chính xác
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="feedback-form hidden" id="feedback-form">
+                                <textarea id="feedback-comment" placeholder="Mô tả lý do dự đoán sai (VD: Bệnh nhân thực tế có tiểu đường nhưng model predict No Diabetes)..." rows="3"></textarea>
+                                <select id="feedback-correct-label">
+                                    <option value="" disabled selected>Kết quả đúng là gì?</option>
+                                    <option value="diabetes">Thực tế CÓ tiểu đường</option>
+                                    <option value="no_diabetes">Thực tế KHÔNG tiểu đường</option>
+                                </select>
+                                <button type="button" class="primary-btn feedback-submit-btn" id="btn-submit-feedback">
+                                    📤 Gửi phản hồi
+                                </button>
+                            </div>
+                            <div class="feedback-thanks hidden" id="feedback-thanks">
+                                <p>✅ Cảm ơn phản hồi! Dữ liệu sẽ được sử dụng để cải thiện mô hình.</p>
+                            </div>
+                        </div>
+
                         <div class="action-buttons">
-                            <button type="button" class="secondary-btn" id="reset-btn">New Patient</button>
+                            <button type="button" class="secondary-btn" id="reset-btn">🔄 Bệnh nhân mới</button>
                         </div>
                     </div>
                 </div>
@@ -178,6 +232,6 @@
         </div>
     </main>
 
-    <script src="app.js"></script>
+    <script src="app.js?v=2"></script>
 </body>
 </html>

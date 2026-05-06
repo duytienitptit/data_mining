@@ -434,3 +434,191 @@ option {
 .action-buttons {
     margin-top: auto;
 }
+
+/* ─── Sample Test Cases ─────────────────────────────────────── */
+.sample-cases-section {
+    margin-bottom: 2rem;
+}
+
+.sample-cases-section h3 {
+    font-size: 1.1rem;
+    color: #e2e8f0;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sample-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.8rem;
+}
+
+@media (max-width: 900px) {
+    .sample-buttons {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .sample-buttons {
+        grid-template-columns: 1fr;
+    }
+}
+
+.sample-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 1rem 0.8rem;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    color: white;
+}
+
+.sample-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.sample-btn.active {
+    transform: translateY(-2px);
+}
+
+.sample-btn .sample-emoji {
+    font-size: 1.8rem;
+}
+
+.sample-btn .sample-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.sample-btn .sample-desc {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+/* Color-coded borders on hover and active */
+.sample-healthy:hover, .sample-healthy.active {
+    border-color: var(--success);
+    background: rgba(16, 185, 129, 0.15);
+    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.2);
+}
+
+.sample-medium:hover, .sample-medium.active {
+    border-color: var(--warning);
+    background: rgba(245, 158, 11, 0.15);
+    box-shadow: 0 8px 25px rgba(245, 158, 11, 0.2);
+}
+
+.sample-high:hover, .sample-high.active {
+    border-color: var(--danger);
+    background: rgba(239, 68, 68, 0.15);
+    box-shadow: 0 8px 25px rgba(239, 68, 68, 0.2);
+}
+
+.sample-edge:hover, .sample-edge.active {
+    border-color: var(--accent-primary);
+    background: rgba(59, 130, 246, 0.15);
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.2);
+}
+
+/* ─── Feedback Section ──────────────────────────────────────── */
+.feedback-section {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 16px;
+    padding: 1.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.feedback-prompt p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.8rem;
+}
+
+.feedback-buttons {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.feedback-btn {
+    flex: 1;
+    padding: 0.7rem 1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.feedback-btn:hover {
+    transform: translateY(-1px);
+}
+
+.feedback-btn.correct:hover, .feedback-btn.correct.selected {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: var(--success);
+}
+
+.feedback-btn.incorrect:hover, .feedback-btn.incorrect.selected {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: var(--danger);
+}
+
+.feedback-form {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.feedback-form textarea {
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.feedback-form textarea:focus {
+    border-color: var(--accent-primary);
+}
+
+.feedback-form textarea::placeholder {
+    color: rgba(255, 255, 255, 0.25);
+}
+
+.feedback-submit-btn {
+    padding: 0.8rem !important;
+    font-size: 0.95rem !important;
+    margin-top: 0 !important;
+}
+
+.feedback-thanks {
+    margin-top: 0.8rem;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.feedback-thanks p {
+    color: var(--success);
+    font-size: 0.95rem;
+    font-weight: 500;
+}

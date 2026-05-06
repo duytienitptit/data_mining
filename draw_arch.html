@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Architecture Diagram</title>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background-color: white; }
+        .mermaid { display: flex; justify-content: center; }
+    </style>
+</head>
+<body>
+    <div class="mermaid">
+        graph TD
+            subgraph FRONTEND ["FRONTEND (Phú) - Web UI (HTML/CSS/JS)"]
+                F1["Form nhập dữ liệu"]
+                F2["Kết quả dự đoán + probability"]
+                F3["Risk Group visualization"]
+            end
+
+            subgraph BACKEND ["BACKEND API (Tiến) - FastAPI Server :8000"]
+                M1["CORS Middleware"]
+                R1["/predict Router"]
+                R2["/cluster Router"]
+                R3["/health & /model Router"]
+                
+                S1["Model Service"]
+                S2["Cluster Service"]
+                
+                subgraph MODELS ["models/ directory"]
+                    D1(("diabetes_model.joblib"))
+                    C1(("clustering_model.joblib"))
+                end
+            end
+            
+            subgraph OFFLINE ["Offline Training"]
+                T1["Kiên: Train Prediction Model"]
+                T2["Tú: Train Clustering Model"]
+            end
+
+            F1 -- "HTTP POST (154 features)" --> M1
+            M1 --> R1
+            M1 --> R2
+            M1 --> R3
+            
+            R1 --> S1
+            R2 --> S2
+            
+            S1 --> D1
+            S2 --> C1
+            
+            S1 -- "JSON Response" --> F2
+            S2 -- "JSON Response" --> F3
+            
+            T1 -. "joblib.dump()" .-> D1
+            T2 -. "joblib.dump()" .-> C1
+    </div>
+</body>
+</html>

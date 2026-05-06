@@ -102,16 +102,9 @@ class ClusterService:
 
     def get_risk_group(self, features: list[float], probability: float) -> str:
         """
-        Get risk group using the clustering model if available,
-        otherwise fallback to probability-based logic.
+        Get risk group based on prediction probability.
+        Always uses probability to ensure consistency with the prediction result.
         """
-        if self.is_loaded:
-            try:
-                cluster_result = self.predict_risk_group(features)
-                return cluster_result["risk_group"]
-            except Exception as e:
-                logger.error(f"Cluster prediction failed: {e}. Falling back to probability.")
-        
         return self.predict_risk_group_from_probability(probability)
 
 
